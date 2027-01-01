@@ -1,0 +1,128 @@
+---
+import { DNB_PROFILE_URL } from "../constants";
+---
+
+<!-- Nothing is requested from Dun & Bradstreet until the visitor selects the button. -->
+<div class="dnb-badge" data-dnb-badge>
+  <div data-dnb-content tabindex="-1">
+    <div data-dnb-prompt hidden>
+      <button type="button">Show D&amp;B badge</button>
+      <p class="note">
+        Loads content from Dun &amp; Bradstreet, which may set cookies. See our{" "}
+        <a href="/privacy">Privacy Policy</a>.
+      </p>
+    </div>
+    <noscript>
+      <a href={DNB_PROFILE_URL}>View our Dun &amp; Bradstreet profile</a>
+    </noscript>
+  </div>
+  <p class="status" role="status"></p>
+</div>
+
+<script>
+  import { DNB_BADGE_URL, DNB_PROFILE_URL } from "../constants";
+
+  const LOAD_TIMEOUT_MS = 10_000;
+
+  const root = document.querySelector<HTMLElement>("[data-dnb-badge]");
+  const content = root?.querySelector<HTMLElement>("[data-dnb-content]");
+  const prompt = root?.querySelector<HTMLElement>("[data-dnb-prompt]");
+  const button = prompt?.querySelector("button");
+  const status = root?.querySelector<HTMLElement>('[role="status"]');
+
+  if (content && prompt && button && status) {
+    // SBB.js uses document.write, which can't run after the page has loaded,
+    // so this creates the same iframe with the same attributes and default size.
+    const createBadge = () => {
+      const iframe = document.createElement("iframe");
+      iframe.id = "Iframe1";
+      iframe.title = "Dun & Bradstreet Small Business Badge";
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute("allowtransparency", "true");
+      iframe.src = DNB_BADGE_URL;
+      return iframe;
+    };
+
+    const showProfileLink = () => {
+      const link = document.createElement("a");
+      link.href = DNB_PROFILE_URL;
+      link.textContent = "View our Dun & Bradstreet profile";
+      content.replaceChildren(link);
+      link.focus();
+      status.textContent = "The badge could not be loaded. A link to our profile is shown instead.";
+    };
+
+    const loadBadge = async () => {
+      status.textContent = "Loading badge.";
+      const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS);
+
+      try {
+        // Iframes fire "load" even when the connection fails, so check that
+        // D&B can be reached before swapping the badge in.
+        await fetch(DNB_BADGE_URL, { mode: "no-cors", credentials: "omit", signal });
+
+        const iframe = createBadge();
+        await new Promise<void>((resolve, reject) => {
+          iframe.addEventListener("load", () => resolve(), { once: true });
+          signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+          content.replaceChildren(iframe);
+          // The button that had focus is gone, so keep keyboard users in place.
+          content.focus({ preventScroll: true });
+        });
+        status.textContent = "Dun & Bradstreet badge loaded.";
+      } catch {
+        showProfileLink();
+      }
+    };
+
+    button.addEventListener("click", loadBadge, { once: true });
+    prompt.hidden = false;
+  }
+</script>
+
+<style>
+  /* Clear space above and below; the page container provides it at the sides. */
+  .dnb-badge {
+    margin: var(--spacing-lg) 0;
+    text-align: left;
+  }
+
+  [data-dnb-content]:focus {
+    outline: none;
+  }
+
+  button {
+    min-height: 44px;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: 1px solid var(--color-text-secondary);
+    border-radius: 6px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--color-text-hover);
+    color: var(--color-text-hover);
+  }
+
+  .note {
+    margin: var(--spacing-xs) 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  /* Read by screen readers only. */
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
