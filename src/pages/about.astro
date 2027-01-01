@@ -1,4 +1,6 @@
 ---
+import DnbBadge from "../components/DnbBadge.astro";
+import { DNB_PROFILE_URL } from "../constants";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
@@ -86,6 +88,18 @@ import MainLayout from "../layouts/MainLayout.astro";
     <p class="description">
         Forge70 Labs was founded by an engineer with more than three decades of experience leading software development teams delivering production software. That experience shapes the company's commitment to reliability, thoughtful design, and engineering excellence.
     </p>
+  
+  </section>
+
+  <section>
+  
+    <h2>Business Profile</h2>
+  
+    <p class="description">
+        View Forge70 Labs' <a href={DNB_PROFILE_URL}>business profile</a> in the Dun &amp; Bradstreet Business Directory.
+    </p>
+  
+    <DnbBadge />
   
   </section>
 

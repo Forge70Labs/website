@@ -1,5 +1,18 @@
 # Changelog
 
+## V1.4.0 - Business Profile
+
+### Added
+- Business Profile section on the About page with the Dun & Bradstreet Small Business Badge, which loads only when a visitor selects "Show D&B badge"; a text link to the profile appears if Dun & Bradstreet can't be reached
+- Link to the Forge70 Labs profile in the Dun & Bradstreet Business Directory in the Business Profile text
+- Dun & Bradstreet badge section in the privacy policy at /privacy
+
+### Changed
+- Website and app privacy policies are separate: /privacy covers only the Forge70 Labs website and links to the Click Me In policy at /privacy/click_me_in/
+- Click Me In page links to the Click Me In privacy policy, and its privacy summary says "The app" instead of "Forge70 Labs" does not collect or transmit personal information
+- Privacy policy effective date at /privacy is January 1, 2027
+- Footer copyright year is 2027
+
 ## V1.3.2 - Click Me In 1.2.4 Accessibility
 
 ### Changed
