@@ -1,5 +1,10 @@
 # Changelog
 
+## V1.6.0 - Page Not Found
+
+### Added
+- "Page Not Found" page with links to the home page, our apps, and Contact; missing addresses still return a 404 status, and the page asks search engines not to list it
+
 ## V1.5.0 - Email Signup
 
 ### Added

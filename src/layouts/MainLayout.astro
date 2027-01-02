@@ -8,9 +8,11 @@ interface Props {
 	title?: string;
 	/** Optional meta description for the page. */
 	description?: string;
+	/** Ask search engines not to list the page. */
+	noindex?: boolean;
 }
 
-const { title = "Forge70 Labs", description } = Astro.props;
+const { title = "Forge70 Labs", description, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,6 +25,7 @@ const { title = "Forge70 Labs", description } = Astro.props;
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
+		{noindex && <meta name="robots" content="noindex" />}
 	</head>
 	<body>
 		<Header />
