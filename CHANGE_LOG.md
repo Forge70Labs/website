@@ -1,5 +1,14 @@
 # Changelog
 
+## V1.5.0 - Email Signup
+
+### Added
+- "Stay in the Loop" section on the Contact page with a Brevo email signup form, which loads only when a visitor selects "Show signup form"; a text link to the form appears if Brevo can't be reached
+- "Email List" section in the privacy policy at /privacy
+
+### Changed
+- The Dun & Bradstreet badge and the signup form share one click-to-load component
+
 ## V1.4.0 - Business Profile
 
 ### Added

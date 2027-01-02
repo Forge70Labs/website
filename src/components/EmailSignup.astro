@@ -1,0 +1,105 @@
+---
+import ClickToLoad from "./ClickToLoad.astro";
+import { BREVO_SIGNUP_URL } from "../constants";
+---
+
+<div class="email-signup">
+  <ClickToLoad
+    buttonLabel="Show signup form"
+    loadedMessage="Email signup form loaded."
+    failedMessage="The signup form could not be loaded. A link to the form is shown instead."
+    fallbackHref={BREVO_SIGNUP_URL}
+    fallbackLabel="Open the email signup form"
+  >
+    <Fragment slot="note">
+      Loads a form from Brevo, our email provider, which may set cookies. See our{" "}
+      <a href="/privacy">Privacy Policy</a>.
+    </Fragment>
+    <iframe class="signup-form" title="Email signup form" src={BREVO_SIGNUP_URL}></iframe>
+  </ClickToLoad>
+</div>
+
+<style>
+  /*
+    The form can't report its height, so the heights below fit it with the
+    one-line success message showing, plus a few pixels. If several errors
+    appear at once, the form scrolls inside the frame. Re-measure them if the
+    form's text changes in Brevo.
+  */
+  .email-signup {
+    container-type: inline-size;
+    display: flow-root;
+    /* Cancels ClickToLoad's margin, leaving the page's normal section spacing. */
+    margin: calc(-1 * var(--spacing-lg)) 0;
+  }
+
+  .signup-form {
+    --form-height: 676px;
+
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    height: var(--form-height);
+    /* The form ends in 40px of its own blank space, so take some of it back. */
+    margin-bottom: calc(-1 * var(--spacing-md));
+    border: 0;
+  }
+
+  /*
+    Less than 540px available: use the full screen width. The form has its own
+    padding, and its Cloudflare Turnstile box is a fixed 300px wide.
+  */
+  @container (max-width: 539px) {
+    .signup-form {
+      width: calc(100% + 2 * var(--spacing-xl));
+      margin-left: calc(-1 * var(--spacing-xl));
+    }
+  }
+
+  /* Below here the form gets narrower, so its text wraps onto more lines. */
+  @container (max-width: 475px) {
+    .signup-form { --form-height: 697px; }
+  }
+
+  @container (max-width: 439px) {
+    .signup-form { --form-height: 739px; }
+  }
+
+  @container (max-width: 419px) {
+    .signup-form { --form-height: 760px; }
+  }
+
+  @container (max-width: 407px) {
+    .signup-form { --form-height: 781px; }
+  }
+
+  @container (max-width: 379px) {
+    .signup-form { --form-height: 802px; }
+  }
+
+  @container (max-width: 355px) {
+    .signup-form { --form-height: 823px; }
+  }
+
+  @container (max-width: 323px) {
+    .signup-form { --form-height: 844px; }
+  }
+
+  @container (max-width: 303px) {
+    .signup-form { --form-height: 865px; }
+  }
+
+  /* Narrowest phones: lay the form out at 360px and scale it to fit 320px. */
+  @container (max-width: 295px) {
+    .signup-form {
+      --form-scale: 0.8888;
+
+      width: 360px;
+      max-width: none;
+      /* Scaling doesn't change layout size, so take up the leftover height. */
+      margin-bottom: calc(-1 * (1 - var(--form-scale)) * var(--form-height) - var(--spacing-md));
+      transform: scale(var(--form-scale));
+      transform-origin: 0 0;
+    }
+  }
+</style>
